@@ -1,0 +1,578 @@
+[DOCUMENT]
+TITLE: Test Descriptions
+UID: DOC-TD
+
+[REQUIREMENT]
+UID: TD001
+TITLE: T-001
+STATEMENT: >>>
+Enumerate fixture and spawned child; identity present; after reap, absent in the next successful snapshot.
+<<<
+
+[REQUIREMENT]
+UID: TD002
+TITLE: T-002
+STATEMENT: >>>
+Parse stat names with spaces, nested parentheses, invalid UTF-8 and truncated fields without panic.
+<<<
+
+[REQUIREMENT]
+UID: TD003
+TITLE: T-003
+STATEMENT: >>>
+ENOENT or EACCES between enumeration and read skips or marks a partial row; other rows survive.
+<<<
+
+[REQUIREMENT]
+UID: TD004
+TITLE: T-004
+STATEMENT: >>>
+Replacing PID 42 start ticks A with B clears selection for A and does not reuse the old CPU baseline.
+<<<
+
+[REQUIREMENT]
+UID: TD005
+TITLE: T-005
+STATEMENT: >>>
+Sort numeric CPU, RSS and PID in both directions; numeric not lexicographic; unknowns have documented placement.
+<<<
+
+[REQUIREMENT]
+UID: TD006
+TITLE: T-006
+STATEMENT: >>>
+Case-insensitive name, user and command search; numeric PID matches exactly; empty query restores the table.
+<<<
+
+[REQUIREMENT]
+UID: TD007
+TITLE: T-007
+STATEMENT: >>>
+Current-user filter uses the injected UID; an inaccessible UID is not falsely attributed.
+<<<
+
+[REQUIREMENT]
+UID: TD008
+TITLE: T-008
+STATEMENT: >>>
+Tree fixtures with orphan PPID, self-parent, cycle and reused parent identity do not recurse infinitely.
+<<<
+
+[REQUIREMENT]
+UID: TD009
+TITLE: T-009
+STATEMENT: >>>
+Selection stays on the same ProcessKey across reorder; a hidden row cannot be acted on.
+<<<
+
+[REQUIREMENT]
+UID: TD010
+TITLE: T-010
+STATEMENT: >>>
+Inaccessible executable or command line renders partial details without crash or stale previous selection.
+<<<
+
+[REQUIREMENT]
+UID: TD011
+TITLE: T-011
+STATEMENT: >>>
+The first CPU sample is unknown; the second matches the fixture delta formula.
+<<<
+
+[REQUIREMENT]
+UID: TD012
+TITLE: T-012
+STATEMENT: >>>
+150 ticks at 100 Hz over 1 second is 150 percent per core and 37.5 percent on four CPUs.
+<<<
+
+[REQUIREMENT]
+UID: TD013
+TITLE: T-013
+STATEMENT: >>>
+Guest fields are not double-counted; iowait is idle for the display convention; non-positive delta is unknown.
+<<<
+
+[REQUIREMENT]
+UID: TD014
+TITLE: T-014
+STATEMENT: >>>
+A CPU-pinned busy worker is compared to an independent proc delta within the documented tolerance.
+<<<
+
+[REQUIREMENT]
+UID: TD015
+TITLE: T-015
+STATEMENT: >>>
+A controlled memory allocation increases RSS; RSS and virtual memory stay distinct.
+<<<
+
+[REQUIREMENT]
+UID: TD016
+TITLE: T-016
+STATEMENT: >>>
+8 GiB total and 3 GiB available yields 5 GiB used; no swap is valid; malformed meminfo is unknown.
+<<<
+
+[REQUIREMENT]
+UID: TD017
+TITLE: T-017
+STATEMENT: >>>
+Disk sector deltas produce exact byte rates; reset or hotplug yields a gap.
+<<<
+
+[REQUIREMENT]
+UID: TD018
+TITLE: T-018
+STATEMENT: >>>
+Network byte deltas produce expected throughput; a reset interface does not inherit the old rate.
+<<<
+
+[REQUIREMENT]
+UID: TD019
+TITLE: T-019
+STATEMENT: >>>
+A bounded fsynced write is compared to the matched disk counter window.
+<<<
+
+[REQUIREMENT]
+UID: TD020
+TITLE: T-020
+STATEMENT: >>>
+Bounded loopback traffic is compared to the matching interface counters.
+<<<
+
+[REQUIREMENT]
+UID: TD021
+TITLE: T-021
+STATEMENT: >>>
+Histories cap at 120 seconds and 481 points; gaps stay visible; retired series are evicted.
+<<<
+
+[REQUIREMENT]
+UID: TD022
+TITLE: T-022
+STATEMENT: >>>
+Accessible mount capacity matches statvfs accounting, including reserved blocks and pseudo mounts.
+<<<
+
+[REQUIREMENT]
+UID: TD023
+TITLE: T-023
+STATEMENT: >>>
+A mount probe that blocks past the deadline leaves the GUI responsive and the worker count bounded.
+<<<
+
+[REQUIREMENT]
+UID: TD024
+TITLE: T-024
+STATEMENT: >>>
+System fields match uname, os-release, the online CPU list and uptime.
+<<<
+
+[REQUIREMENT]
+UID: TD025
+TITLE: T-025
+STATEMENT: >>>
+A restricted procfs shows only the visible scope and does not invent host values.
+<<<
+
+[REQUIREMENT]
+UID: TD026
+TITLE: T-026
+STATEMENT: >>>
+Counter wrap, zero elapsed, huge integers and malformed input produce no overflow, NaN or false rate.
+<<<
+
+[REQUIREMENT]
+UID: TD027
+TITLE: T-027
+STATEMENT: >>>
+Huge names, Unicode and control characters stay bounded and do not panic.
+<<<
+
+[REQUIREMENT]
+UID: TD028
+TITLE: T-028
+STATEMENT: >>>
+All refresh settings, the minimum CPU period and a late sample do not overlap or catch up.
+<<<
+
+[REQUIREMENT]
+UID: TD029
+TITLE: T-029
+STATEMENT: >>>
+Pause stops periodic sampling; manual refresh samples once; resume reseeds rates and shows a gap.
+<<<
+
+[REQUIREMENT]
+UID: TD030
+TITLE: T-030
+STATEMENT: >>>
+Wall-clock jumps do not change monotonic cadence or computed deltas.
+<<<
+
+[REQUIREMENT]
+UID: TD031
+TITLE: T-031
+STATEMENT: >>>
+A flooded snapshot producer retains only the latest snapshot.
+<<<
+
+[REQUIREMENT]
+UID: TD032
+TITLE: T-032
+STATEMENT: >>>
+A blocked collector does not block the action worker.
+<<<
+
+[REQUIREMENT]
+UID: TD033
+TITLE: T-033
+STATEMENT: >>>
+A saturated action queue returns busy and does not drop or duplicate an action.
+<<<
+
+[REQUIREMENT]
+UID: TD034
+TITLE: T-034
+STATEMENT: >>>
+Closing during sampling and a blocked mount probe exits within budget without an orphan helper.
+<<<
+
+[REQUIREMENT]
+UID: TD035
+TITLE: T-035
+STATEMENT: >>>
+Valid settings round-trip under a temporary XDG_CONFIG_HOME.
+<<<
+
+[REQUIREMENT]
+UID: TD036
+TITLE: T-036
+STATEMENT: >>>
+Malformed TOML, an unknown version or an out-of-range interval restores safe defaults and preserves the corrupt file.
+<<<
+
+[REQUIREMENT]
+UID: TD037
+TITLE: T-037
+STATEMENT: >>>
+A failed write leaves the prior valid config intact.
+<<<
+
+[REQUIREMENT]
+UID: TD038
+TITLE: T-038
+STATEMENT: >>>
+Help and version exit 0; invalid flags exit nonzero; no-save prevents writes; reset runs only when requested.
+<<<
+
+[REQUIREMENT]
+UID: TD039
+TITLE: T-039
+STATEMENT: >>>
+Repeated samples do not log command lines or grow without bound.
+<<<
+
+[REQUIREMENT]
+UID: TD040
+TITLE: T-040
+STATEMENT: >>>
+Terminate, force kill and suspend show confirmation; cancel does not invoke the controller.
+<<<
+
+[REQUIREMENT]
+UID: TD041
+TITLE: T-041
+STATEMENT: >>>
+SIGTERM via pidfd exits a cooperative child; accepted signal and observed exit are reported separately.
+<<<
+
+[REQUIREMENT]
+UID: TD042
+TITLE: T-042
+STATEMENT: >>>
+A child that ignores SIGTERM stays running; SIGKILL is a separate confirmation and then exits the child.
+<<<
+
+[REQUIREMENT]
+UID: TD043
+TITLE: T-043
+STATEMENT: >>>
+SIGSTOP stops a child and SIGCONT resumes its heartbeat.
+<<<
+
+[REQUIREMENT]
+UID: TD044
+TITLE: T-044
+STATEMENT: >>>
+PID reuse before pidfd_open sends no signal.
+<<<
+
+[REQUIREMENT]
+UID: TD045
+TITLE: T-045
+STATEMENT: >>>
+Exit after pidfd_open and before send does not signal an unrelated PID.
+<<<
+
+[REQUIREMENT]
+UID: TD046
+TITLE: T-046
+STATEMENT: >>>
+Reuse after identity validation keeps the fake pidfd bound to the original process.
+<<<
+
+[REQUIREMENT]
+UID: TD047
+TITLE: T-047
+STATEMENT: >>>
+ENOSYS or an unreadable identity fails closed with no raw PID signal fallback.
+<<<
+
+[REQUIREMENT]
+UID: TD048
+TITLE: T-048
+STATEMENT: >>>
+PID 0, 1, out of range, self and protected ancestors are rejected before a syscall.
+<<<
+
+[REQUIREMENT]
+UID: TD049
+TITLE: T-049
+STATEMENT: >>>
+EPERM, EACCES, ESRCH and generic errors are typed outcomes and not false success.
+<<<
+
+[REQUIREMENT]
+UID: TD050
+TITLE: T-050
+STATEMENT: >>>
+A dialog opened on identity A cannot retarget when refresh shows identity B.
+<<<
+
+[REQUIREMENT]
+UID: TD051
+TITLE: T-051
+STATEMENT: >>>
+Owned pidfds close; the descriptor count does not grow across repeated actions.
+<<<
+
+[REQUIREMENT]
+UID: TD052
+TITLE: T-052
+STATEMENT: >>>
+A zombie or duplicate click does not claim reaping or dispatch twice.
+<<<
+
+[REQUIREMENT]
+UID: TD053
+TITLE: T-053
+STATEMENT: >>>
+Launch shows a native window and all tabs; close, minimize and resize work.
+<<<
+
+[REQUIREMENT]
+UID: TD054
+TITLE: T-054
+STATEMENT: >>>
+Ctrl+F, F5, Tab and Escape keep focus visible and do not fire a destructive action.
+<<<
+
+[REQUIREMENT]
+UID: TD055
+TITLE: T-055
+STATEMENT: >>>
+Light, dark and system themes apply and settings persist after restart.
+<<<
+
+[REQUIREMENT]
+UID: TD056
+TITLE: T-056
+STATEMENT: >>>
+Essential controls remain accessible at 800x500, 1100x700, 4K and 100 to 200 percent scaling.
+<<<
+
+[REQUIREMENT]
+UID: TD057
+TITLE: T-057
+STATEMENT: >>>
+Charts label unknowns, zero swap, missing CPU and counter resets without drawing through gaps.
+<<<
+
+[REQUIREMENT]
+UID: TD058
+TITLE: T-058
+STATEMENT: >>>
+Ten thousand synthetic rows scroll, filter and sort within the response budget.
+<<<
+
+[REQUIREMENT]
+UID: TD059
+TITLE: T-059
+STATEMENT: >>>
+Mint Cinnamon X11 and AwesomeWM launch, focus, resize, clipboard and shutdown.
+<<<
+
+[REQUIREMENT]
+UID: TD060
+TITLE: T-060
+STATEMENT: >>>
+Ubuntu GNOME native Wayland launch, resize, keyboard, clipboard and shutdown are not merely XWayland.
+<<<
+
+[REQUIREMENT]
+UID: TD061
+TITLE: T-061
+STATEMENT: >>>
+A failed or stale collector shows the last-good timestamp and does not claim current data.
+<<<
+
+[REQUIREMENT]
+UID: TD062
+TITLE: T-062
+STATEMENT: >>>
+Copy details happens only on user action and does not upload data.
+<<<
+
+[REQUIREMENT]
+UID: TD063
+TITLE: T-063
+STATEMENT: >>>
+make deb emits exactly one package with valid control metadata.
+<<<
+
+[REQUIREMENT]
+UID: TD064
+TITLE: T-064
+STATEMENT: >>>
+Package contents are the executable, desktop file, icon and docs, with no setuid bit.
+<<<
+
+[REQUIREMENT]
+UID: TD065
+TITLE: T-065
+STATEMENT: >>>
+A clean VM without Rust installs the package and its dependencies.
+<<<
+
+[REQUIREMENT]
+UID: TD066
+TITLE: T-066
+STATEMENT: >>>
+The installed binary launches as a standard user and the version matches provenance.
+<<<
+
+[REQUIREMENT]
+UID: TD067
+TITLE: T-067
+STATEMENT: >>>
+Upgrade updates the executable and preserves validated user preferences.
+<<<
+
+[REQUIREMENT]
+UID: TD068
+TITLE: T-068
+STATEMENT: >>>
+Remove and purge delete package files and leave user config and unrelated files.
+<<<
+
+[REQUIREMENT]
+UID: TD069
+TITLE: T-069
+STATEMENT: >>>
+lintian, desktop-file-validate and dpkg-deb inspection have no unresolved release blockers.
+<<<
+
+[REQUIREMENT]
+UID: TD070
+TITLE: T-070
+STATEMENT: >>>
+Clean tagged, clean untagged, dirty tagged, dirty untagged and invalid tag fixtures name the package correctly.
+<<<
+
+[REQUIREMENT]
+UID: TD071
+TITLE: T-071
+STATEMENT: >>>
+A baseline ABI build launches on each claimed distro with resolved dynamic libraries.
+<<<
+
+[REQUIREMENT]
+UID: TD072
+TITLE: T-072
+STATEMENT: >>>
+With outbound network disabled the app still works and opens no external connections.
+<<<
+
+[REQUIREMENT]
+UID: TD073
+TITLE: T-073
+STATEMENT: >>>
+Release evidence lists every requirement, artifact SHA256, toolchain, lockfile, commit and dirty status.
+<<<
+
+[REQUIREMENT]
+UID: TD074
+TITLE: T-074
+STATEMENT: >>>
+Idle CPU and RSS at 1 second refresh are measured against the provisional budget.
+<<<
+
+[REQUIREMENT]
+UID: TD075
+TITLE: T-075
+STATEMENT: >>>
+Cadence at each refresh setting has no catch-up burst.
+<<<
+
+[REQUIREMENT]
+UID: TD076
+TITLE: T-076
+STATEMENT: >>>
+A 60 minute soak keeps memory and file-descriptor growth inside the budget.
+<<<
+
+[REQUIREMENT]
+UID: TD077
+TITLE: T-077
+STATEMENT: >>>
+Spawn and reap of bounded children leaves no stale identities or orphans.
+<<<
+
+[REQUIREMENT]
+UID: TD078
+TITLE: T-078
+STATEMENT: >>>
+Ten thousand rows plus a delayed sample meet the UI response budget.
+<<<
+
+[REQUIREMENT]
+UID: TD079
+TITLE: T-079
+STATEMENT: >>>
+Parser property tests on truncated input do not panic or emit invalid known values.
+<<<
+
+[REQUIREMENT]
+UID: TD080
+TITLE: T-080
+STATEMENT: >>>
+Minimize, pause and close reduce idle repaint and leave no helper process.
+<<<
+
+[REQUIREMENT]
+UID: TD081
+TITLE: T-081
+STATEMENT: >>>
+CPU hotplug and device ID reuse reset baselines and show graph gaps.
+<<<
+
+[REQUIREMENT]
+UID: TD082
+TITLE: T-082
+STATEMENT: >>>
+Config permissions are restrictive; reset deletes only the app config file.
+<<<
+

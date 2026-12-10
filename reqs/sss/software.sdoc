@@ -1,0 +1,249 @@
+[DOCUMENT]
+TITLE: Software Requirements
+UID: DOC-SSS
+
+[REQUIREMENT]
+UID: SSS001
+TITLE: TM-001 P0
+STATEMENT: >>>
+Run as a native egui/eframe Linux application without administrator privileges.
+<<<
+
+[REQUIREMENT]
+UID: SSS002
+TITLE: TM-002 P0
+STATEMENT: >>>
+Support X11 and Wayland, with native window close, resize, minimize and keyboard interaction.
+<<<
+
+[REQUIREMENT]
+UID: SSS003
+TITLE: TM-003 P0
+STATEMENT: >>>
+Enumerate processes visible in the current PID namespace and remove exited processes from fresh snapshots.
+<<<
+
+[REQUIREMENT]
+UID: SSS004
+TITLE: TM-004 P0
+STATEMENT: >>>
+Identify each process using PID and raw kernel start-time ticks, with boot identity for any cross-session evidence. Never use PID alone as persistent selection identity.
+<<<
+
+[REQUIREMENT]
+UID: SSS005
+TITLE: TM-005 P0
+STATEMENT: >>>
+Display PID, name, user/UID, state, CPU percent, RSS, virtual memory, PPID and thread count; inaccessible values shall be explicit unknowns.
+<<<
+
+[REQUIREMENT]
+UID: SSS006
+TITLE: TM-006 P0
+STATEMENT: >>>
+Sort supported columns ascending and descending using typed values, stable tie-breaking and documented placement of unknown values.
+<<<
+
+[REQUIREMENT]
+UID: SSS007
+TITLE: TM-007 P0
+STATEMENT: >>>
+Filter by name, PID, user and command line when available, with case-insensitive text matching and exact numeric PID matching.
+<<<
+
+[REQUIREMENT]
+UID: SSS008
+TITLE: TM-008 P1
+STATEMENT: >>>
+Provide all-process and current-user filters and a collapsible parent-child process tree with robust orphan handling.
+<<<
+
+[REQUIREMENT]
+UID: SSS009
+TITLE: TM-009 P0
+STATEMENT: >>>
+Keep process selection associated with process identity during sorting, filtering and refresh; clear selection when its identity exits or changes.
+<<<
+
+[REQUIREMENT]
+UID: SSS010
+TITLE: TM-010 P1
+STATEMENT: >>>
+Display selected-process details without blocking the GUI; do not expose environment variables in v1.
+<<<
+
+[REQUIREMENT]
+UID: SSS011
+TITLE: TM-011 P0
+STATEMENT: >>>
+Sample global and per-core CPU and process CPU using elapsed counter deltas; represent missing baseline as unknown, not zero.
+<<<
+
+[REQUIREMENT]
+UID: SSS012
+TITLE: TM-012 P0
+STATEMENT: >>>
+Default to per-core process CPU convention (one fully busy logical CPU equals 100 percent); allow optional machine-normalized display. Label the convention explicitly.
+<<<
+
+[REQUIREMENT]
+UID: SSS013
+TITLE: TM-013 P0
+STATEMENT: >>>
+Display RAM total, available and used (total minus available), and swap total and used. No swap shall be a valid state.
+<<<
+
+[REQUIREMENT]
+UID: SSS014
+TITLE: TM-014 P1
+STATEMENT: >>>
+Display per-interface RX/TX and per-device disk read/write throughput in bytes per second, using monotonic time and counter differences.
+<<<
+
+[REQUIREMENT]
+UID: SSS015
+TITLE: TM-015 P1
+STATEMENT: >>>
+Display time histories for CPU, memory, swap, disk and network, limited to 120 seconds at the selected cadence.
+<<<
+
+[REQUIREMENT]
+UID: SSS016
+TITLE: TM-016 P1
+STATEMENT: >>>
+Display filesystem capacity and distinguish mountpoints, devices, remote and pseudo filesystems; unavailable or stalled mounts shall not freeze the UI.
+<<<
+
+[REQUIREMENT]
+UID: SSS017
+TITLE: TM-017 P1
+STATEMENT: >>>
+Display hostname, kernel release, distro, logical CPU count and uptime for the current execution environment.
+<<<
+
+[REQUIREMENT]
+UID: SSS018
+TITLE: TM-018 P0
+STATEMENT: >>>
+Refresh at configurable 250 ms, 500 ms, 1 s, 2 s or 5 s intervals, default 1 s; respect the minimum supported CPU sampling period and display the actual cadence if different.
+<<<
+
+[REQUIREMENT]
+UID: SSS019
+TITLE: TM-019 P1
+STATEMENT: >>>
+Pause and resume monitoring and manually refresh while paused; mark stale data and graph gaps clearly.
+<<<
+
+[REQUIREMENT]
+UID: SSS020
+TITLE: TM-020 P0
+STATEMENT: >>>
+Perform acquisition and expensive processing off the GUI thread; the UI shall not wait on proc, sys, device operations, process control or filesystem capacity queries.
+<<<
+
+[REQUIREMENT]
+UID: SSS021
+TITLE: TM-021 P0
+STATEMENT: >>>
+Allow graceful termination (SIGTERM) of a selected permitted process after explicit confirmation.
+<<<
+
+[REQUIREMENT]
+UID: SSS022
+TITLE: TM-022 P0
+STATEMENT: >>>
+Offer separate force kill (SIGKILL), suspend (SIGSTOP) and resume (SIGCONT) actions; destructive actions and suspend shall require explicit confirmation. No automatic escalation.
+<<<
+
+[REQUIREMENT]
+UID: SSS023
+TITLE: TM-023 P0
+STATEMENT: >>>
+Bind actions to a verified Linux pidfd and revalidate identity after obtaining it. On unsupported pidfd or identity mismatch, fail closed; no numeric-PID signal fallback.
+<<<
+
+[REQUIREMENT]
+UID: SSS024
+TITLE: TM-024 P0
+STATEMENT: >>>
+Refuse actions against PID 0, PID 1, negative PIDs, self and known protected ancestor processes; kernel permissions remain authoritative.
+<<<
+
+[REQUIREMENT]
+UID: SSS025
+TITLE: TM-025 P0
+STATEMENT: >>>
+Surface permission errors, exited targets, unavailable data and unsupported operations without crashing or reporting false success.
+<<<
+
+[REQUIREMENT]
+UID: SSS026
+TITLE: TM-026 P1
+STATEMENT: >>>
+Persist validated settings atomically in the XDG configuration directory; recover gracefully from malformed or unsupported config.
+<<<
+
+[REQUIREMENT]
+UID: SSS027
+TITLE: TM-027 P1
+STATEMENT: >>>
+Provide light, dark and system theme, keyboard navigation, sensible focus, resizable columns, tooltips and copyable process details.
+<<<
+
+[REQUIREMENT]
+UID: SSS028
+TITLE: TM-028 P0
+STATEMENT: >>>
+Keep histories, snapshots, work queues, logs and caching bounded; avoid uncontrolled threads and orphan child processes.
+<<<
+
+[REQUIREMENT]
+UID: SSS029
+TITLE: TM-029 P0
+STATEMENT: >>>
+Provide --help, --version, --refresh-ms, --reset-config and --no-save-config; invalid arguments shall return nonzero with a useful error.
+<<<
+
+[REQUIREMENT]
+UID: SSS030
+TITLE: TM-030 P0
+STATEMENT: >>>
+Provide make deb producing a Debian package and make test, make check, make build, make test-gui, make test-live and make test-package targets.
+<<<
+
+[REQUIREMENT]
+UID: SSS031
+TITLE: TM-031 P0
+STATEMENT: >>>
+Install the executable, desktop launcher, icon, license and documentation; correctly declare runtime dependencies; no Rust toolchain required on target.
+<<<
+
+[REQUIREMENT]
+UID: SSS032
+TITLE: TM-032 P0
+STATEMENT: >>>
+Support package installation, upgrade, removal and purge without deleting unrelated user data or requiring root to launch the app.
+<<<
+
+[REQUIREMENT]
+UID: SSS033
+TITLE: TM-033 P1
+STATEMENT: >>>
+Meet the provisional resource and latency budgets under the defined benchmark conditions, or record them as not yet measured.
+<<<
+
+[REQUIREMENT]
+UID: SSS034
+TITLE: TM-034 P0
+STATEMENT: >>>
+Make no outbound network connections for monitoring; keep process data local and avoid logging command lines or secrets by default.
+<<<
+
+[REQUIREMENT]
+UID: SSS035
+TITLE: TM-035 P0
+STATEMENT: >>>
+Provide deterministic fixture-based tests, live Linux tests, egui interaction tests and installed-package verification with traceable evidence.
+<<<
+
