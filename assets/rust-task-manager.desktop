@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Rust Task Manager
+Comment=Monitor processes and system resources
+Exec=rust-task-manager
+Icon=rust-task-manager
+Terminal=false
+Categories=System;Monitor;
+StartupNotify=false
